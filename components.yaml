@@ -1,0 +1,6 @@
+﻿components:
+  - name: csps
+    platform: sensor
+    source:
+      - csps.cpp
+      - sensor/csps_sensor.cpp
