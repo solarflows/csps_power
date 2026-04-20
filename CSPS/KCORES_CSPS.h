@@ -109,34 +109,10 @@ public:
     return readCSPSword(0x30);
   };
 
-void setFanRPM(uint16_t rpm) {
-  if (rpm == 0) {
-    // 移交控制权：清除PS Control寄存器的Fan1 System Control位(bit 6)
-    uint16_t psControl = readCSPSword(0x3A);  // 读取当前PS Control值
-
-    // 清除bit 6 (Fan1 System Control)
-    psControl &= ~(1 << 6);
-
-    // 写入修改后的值
-    writeCSPSword(0x3A, psControl);
-
-    // 可选：验证状态
-    // uint16_t status = readCSPSword(0x02);
-    // if (status & (1 << 6)) {
-    //   Serial.println("Warning: Fan override still active!");
-    // }
-  } else {
-    // 设置具体转速值
-    writeCSPSword(0x3C, rpm);
-
-    // 确保控制权在外部系统（设置PS Control的bit 6）
-    uint16_t psControl = readCSPSword(0x3A);
-    if (!(psControl & (1 << 6))) {
-      psControl |= (1 << 6);  // 设置bit 6
-      writeCSPSword(0x3A, psControl);
-    }
-  }
-}
+  void setFanRPM(uint16_t rpm)
+  {
+    writeCSPSword(0x40, rpm);
+  };
 
 private:
   bool _CSPS_READ_CHECKSUM;
